@@ -91,7 +91,7 @@
     lb.addEventListener('click', function(e){ if (e.target === lb || e.target === big) lb.close(); });
   }
   // demo expiry countdown (fixed deadline, 5 days after this version was made)
-  var DEADLINE = new Date('2026-12-17T13:18:59+07:00').getTime();
+  var DEADLINE = new Date('2026-12-17T13:19:15Z').getTime();
   var bar = document.querySelector('.demo-bar'), cd = document.querySelector('[data-countdown]'), ex = document.querySelector('[data-expiry]');
   var pad = function(n){ return (n < 10 ? '0' : '') + n; };
   function tickExpiry(){
