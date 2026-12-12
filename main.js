@@ -90,4 +90,38 @@
     });
     lb.addEventListener('click', function(e){ if (e.target === lb || e.target === big) lb.close(); });
   }
+  // demo expiry countdown (fixed deadline, 5 days after this version was made)
+  var DEADLINE = new Date('2026-12-17T13:18:59+07:00').getTime();
+  var bar = document.querySelector('.demo-bar'), cd = document.querySelector('[data-countdown]'), ex = document.querySelector('[data-expiry]');
+  var pad = function(n){ return (n < 10 ? '0' : '') + n; };
+  function tickExpiry(){
+    var left = DEADLINE - Date.now();
+    if (left <= 0) {
+      bar.classList.add('expired');
+      ex.textContent = 'เว็บไซต์นี้หมดอายุแล้ว · โปรดติดต่อผู้ดูแล';
+      return;
+    }
+    var s = Math.floor(left / 1000);
+    cd.textContent = Math.floor(s / 86400) + ' วัน ' + pad(Math.floor(s % 86400 / 3600)) + ' ชม. ' + pad(Math.floor(s % 3600 / 60)) + ' น. ' + pad(s % 60) + ' วิ';
+    setTimeout(tickExpiry, 1000);
+  }
+  if (bar && cd) {
+    tickExpiry();
+    var setBarH = function(){ document.documentElement.style.setProperty('--bar-h', bar.offsetHeight + 'px'); };
+    setBarH(); addEventListener('resize', setBarH);
+  }
+
+  // credit watermark: thin white "uzismas" lines drifting diagonally across the screen
+  var mark = document.createElement('div');
+  mark.className = 'mark'; mark.setAttribute('aria-hidden', 'true');
+  var inner = document.createElement('div'); inner.className = 'mark-inner';
+  var word = '<span>uzismas</span>', half = new Array(41).join(word);
+  for (var r = 0; r < 26; r++) {
+    var row = document.createElement('div');
+    row.className = 'mark-row';
+    row.style.marginLeft = (r % 3) * -70 + 'px';
+    row.innerHTML = half + half;               // two identical halves so the -50% loop is seamless
+    inner.appendChild(row);
+  }
+  mark.appendChild(inner); document.body.appendChild(mark);
 })();
