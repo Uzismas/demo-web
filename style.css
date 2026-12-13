@@ -264,3 +264,10 @@ dialog.lightbox button{width:48px;height:48px;border-radius:50%;border:1px solid
 .mark-row span{padding-right:2.2em}
 @keyframes drift{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.mark-row{animation:none}}
+
+/* demo reminder popup */
+.demo-pop{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:22px;background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
+.demo-pop[hidden]{display:none}
+.demo-pop-box{max-width:420px;width:100%;background:var(--char);border:1px solid var(--gold);border-radius:20px;padding:30px 26px;text-align:center;box-shadow:0 30px 80px -20px #000}
+.demo-pop-box h2{font-size:1.8rem;margin-bottom:10px}
+.demo-pop-box p{margin:0 auto 22px;color:var(--muted)}

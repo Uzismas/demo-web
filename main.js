@@ -124,4 +124,28 @@
     inner.appendChild(row);
   }
   mark.appendChild(inner); document.body.appendChild(mark);
+  // demo reminder popup: reappears every 30 seconds until closed (timer survives page changes in the same tab)
+  var pop = document.createElement('div');
+  pop.className = 'demo-pop'; pop.hidden = true;
+  pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-modal', 'true'); pop.setAttribute('aria-labelledby', 'demo-pop-title');
+  pop.innerHTML = '<div class="demo-pop-box"><h2 id="demo-pop-title">เว็บไซต์ตัวอย่าง (Demo)</h2>' +
+    '<p>นี่เป็นเพียงเว็บไซต์ตัวอย่างเท่านั้น หากสนใจใช้งานจริง โปรดติดต่อผู้ดูแลหรือผู้จัดทำระบบ</p>' +
+    '<button class="btn btn-gold" type="button">ปิด</button></div>';
+  document.body.appendChild(pop);
+  var popBtn = pop.querySelector('button'), POP_MS = 30000, popTimer;
+  function popSchedule(){
+    var due = parseInt(sessionStorage.getItem('demoPopDue'), 10);
+    if (!due) { due = Date.now() + POP_MS; sessionStorage.setItem('demoPopDue', due); }
+    clearTimeout(popTimer);
+    popTimer = setTimeout(popShow, Math.max(due - Date.now(), 0));
+  }
+  function popShow(){ pop.hidden = false; popBtn.focus(); }
+  function popClose(){
+    pop.hidden = true;
+    sessionStorage.setItem('demoPopDue', Date.now() + POP_MS);
+    popSchedule();
+  }
+  popBtn.addEventListener('click', popClose);
+  addEventListener('keydown', function(e){ if (e.key === 'Escape' && !pop.hidden) popClose(); });
+  popSchedule();
 })();
