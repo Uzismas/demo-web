@@ -99,9 +99,13 @@
     if (left <= 0) {
       bar.classList.add('expired');
       ex.textContent = 'เว็บไซต์นี้หมดอายุแล้ว · โปรดติดต่อผู้ดูแล';
+      var pt = document.querySelector('[data-pop-time]');
+      if (pt) pt.textContent = 'เว็บไซต์นี้หมดอายุแล้ว';
       return;
     }
     var s = Math.floor(left / 1000);
+    var popTime = document.querySelector('[data-pop-time]');
+    if (popTime) popTime.textContent = 'เหลือเวลาอีก ' + Math.floor(s / 86400) + ' วัน ' + Math.floor(s % 86400 / 3600) + ' ชั่วโมง ' + Math.floor(s % 3600 / 60) + ' นาที ' + (s % 60) + ' วินาที ก่อนเว็บไซต์จะปิด';
     cd.textContent = Math.floor(s / 86400) + ' วัน ' + pad(Math.floor(s % 86400 / 3600)) + ' ชม. ' + pad(Math.floor(s % 3600 / 60)) + ' น. ' + pad(s % 60) + ' วิ';
     setTimeout(tickExpiry, 1000);
   }
@@ -130,6 +134,7 @@
   pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-modal', 'true'); pop.setAttribute('aria-labelledby', 'demo-pop-title');
   pop.innerHTML = '<div class="demo-pop-box"><h2 id="demo-pop-title">เว็บไซต์ตัวอย่าง (Demo)</h2>' +
     '<p>นี่เป็นเพียงเว็บไซต์ตัวอย่างเท่านั้น หากสนใจใช้งานจริง โปรดติดต่อผู้ดูแลหรือผู้จัดทำระบบ</p>' +
+    '<p class="demo-pop-time" data-pop-time></p>' +
     '<button class="btn btn-gold" type="button">ปิด</button></div>';
   document.body.appendChild(pop);
   var popBtn = pop.querySelector('button'), POP_MS = 30000, popTimer;
