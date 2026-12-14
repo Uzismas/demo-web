@@ -274,3 +274,7 @@ dialog.lightbox button{width:48px;height:48px;border-radius:50%;border:1px solid
 
 .demo-lock{z-index:300;background:rgba(0,0,0,.9)}
 .demo-lock .btn{display:inline-flex}
+
+.demo-contact{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.demo-pop-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.demo-pop .btn-outline{background:transparent;color:#F3ECE4;border:1px solid rgba(243,236,228,.55)}
